@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "@/components/theme-provider";
+import Navbar from "@/components/navbar";
 
 export const metadata: Metadata = {
     title: "Create Next App",
@@ -14,7 +16,15 @@ export default function RootLayout({
         <html lang="en">
             <body
             >
-                {children}
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    themes={['light', 'dark', 'orange', 'red', 'rose', 'green', 'violet']}
+                    disableTransitionOnChange
+                >
+                    {children}
+                </ThemeProvider>
             </body>
         </html>
     );
